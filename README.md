@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelX · Landing page de agência de viagens com conversor de moedas (Next.js)
 
-## Getting Started
+Landing page de uma agência de viagens fictícia, feita com **Next.js**, **TypeScript** e **Tailwind CSS**, com um **conversor de moedas** que consulta cotações em tempo real na [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas).
 
-First, run the development server:
+> Projeto de estudo, feito em dez/2025, para praticar consumo de API pública no front-end, carrosséis e animações. A agência, os destinos e os preços são fictícios.
+
+---
+
+## Funcionalidades
+
+- **Conversor de moedas:** o usuário escolhe o valor, a moeda de origem e a de destino (20 moedas: real, dólar, euro, libra, iene, entre outras). A página busca a cotação na AwesomeAPI (`/json/last/{par}`) e mostra o valor convertido e as taxas nos dois sentidos. Erros de requisição aparecem como mensagem na tela.
+- **Destinos e pacotes** em carrosséis responsivos com Swiper (1, 2 ou 3 cards por linha conforme a largura da tela), com navegação e paginação.
+- **Hero animado** com Framer Motion.
+- **Navbar fixa** com navegação por âncoras e fundo com desfoque.
+- Componentes de UI no padrão shadcn/ui (`Button`, `Card`, `Input`, `NavigationMenu`).
+
+---
+
+## Tecnologias
+
+| Item | Uso |
+|---|---|
+| Next.js 16 (App Router) + React 19 | Estrutura da página |
+| TypeScript | Componentes e dados tipados |
+| Tailwind CSS | Estilização e layout responsivo |
+| shadcn/ui + Radix UI | Componentes de interface |
+| Swiper | Carrosséis de destinos e pacotes |
+| Framer Motion | Animações do hero |
+| AwesomeAPI | Cotações de moedas |
+
+---
+
+## Como executar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000`. O conversor precisa de acesso à internet para consultar a API.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Organização
 
-## Learn More
+```
+app/                  # layout.tsx, page.tsx e estilos globais
+components/
+├── sections/         # Navbar, Hero, Destinos, Pacotes, Contato (conversor), Footer
+└── ui/               # Componentes no padrão shadcn/ui
+lib/utils.ts          # Utilitário cn() para classes
+public/               # Imagens de destinos e pacotes
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Limitações conhecidas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- O formulário de contato é apenas visual (não envia mensagens), e os botões de reserva e as redes sociais não têm ação real.
+- Nem todos os pares de moedas existem na AwesomeAPI; nesses casos o conversor mostra a mensagem de erro.

@@ -36,14 +36,22 @@ export default function Contato() {
   async function converterMoeda() {
     if (!valor || valor <= 0) return;
 
+    // Mesma moeda: não há o que converter, então evita a chamada à API.
+    if (moedaOrigem === moedaDestino) {
+      setResultado(valor);
+      setProporcao(1);
+      return;
+    }
+
     try {
-      const parSelecionado = `${moedaDestino}-${moedaOrigem}`;
+      // bid do par ORIGEM-DESTINO = quanto 1 unidade de ORIGEM vale em DESTINO.
+      const parSelecionado = `${moedaOrigem}-${moedaDestino}`;
       const res = await fetch(
         `https://economia.awesomeapi.com.br/json/last/${parSelecionado}`
       );
       const data = await res.json();
 
-      const chave = `${moedaDestino}${moedaOrigem}`;
+      const chave = `${moedaOrigem}${moedaDestino}`;
       const taxa = parseFloat(data[chave].bid);
 
       const valorConvertido = valor * taxa;
